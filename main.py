@@ -20,6 +20,11 @@ ENTRY = (
 
 
 def main() -> int:
+    words = ENTRY.split()
+    if not 1 <= len(words) <= 20:
+        raise ValueError(f"entry must be 1-20 words, got {len(words)}")
+    if not 1 <= len(ENTRY) <= 140:
+        raise ValueError(f"entry must be 1-140 chars, got {len(ENTRY)}")
     os.umask(0o022)
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
